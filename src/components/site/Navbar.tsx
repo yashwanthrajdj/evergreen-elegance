@@ -6,7 +6,7 @@ import { LuxeButton } from "./LuxeButton";
 import { NAV_LINKS, SALON } from "@/lib/salon";
 import { cn } from "@/lib/utils";
 
-function ThemeToggle() {
+function ThemeToggle({ onDark = false }: { onDark?: boolean }) {
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
@@ -18,7 +18,10 @@ function ThemeToggle() {
       type="button"
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       onClick={() => setDark((value) => !value)}
-      className="grid size-10 place-items-center rounded-full border border-border/70 text-foreground transition-colors hover:border-gold hover:text-gold"
+      className={cn(
+        "grid size-10 place-items-center rounded-full border transition-colors hover:border-gold hover:text-gold",
+        onDark ? "border-white/40 text-white" : "border-border/70 text-foreground",
+      )}
     >
       {dark ? <Sun className="size-4" /> : <Moon className="size-4" />}
     </button>
@@ -88,7 +91,7 @@ export function Navbar() {
 
           <div className="flex items-center gap-3">
             <div className="hidden sm:block">
-              <ThemeToggle />
+              <ThemeToggle onDark={!scrolled} />
             </div>
             <LuxeButton
               href="#book"
